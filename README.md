@@ -39,15 +39,15 @@ Knucklehead[^1] is a mnemonic, macOS-optimized ergonomic columnar layout for [co
 
 > [!NOTE]
 >
-> These are **optimized for the [Colemak-DH](https://colemakmods.github.io/mod-dh/)** layout (default). However, most should still work well regardless of layout, while others will be "lost in translation".
+> These are **optimized for the [Colemak-DH](https://colemakmods.github.io/mod-dh/)** layout, so with the current [QWERTY](./knucklehead/L1_qwerty.dtsi) default some cues below are "lost in translation", though most should still work well regardless of layout.
 >
 > Other layouts available:
 >
+> - [Colemak-DH](./knucklehead/L1_colemak-dh.dtsi)
 > - [Colemak](./knucklehead/L1_colemak.dtsi) (classic)
 > - [Dvorak](./knucklehead/L1_dvorak.dtsi)
-> - [QWERTY](./knucklehead/L1_qwerty.dtsi)
 >
-> See: [Using layouts other than Colemak-DH](#using-layouts-other-than-colemak-dh)
+> See: [Using layouts other than QWERTY](#using-layouts-other-than-qwerty)
 
 <!-- &nbsp;s force column width and prevent unwanted breaks -->
 
@@ -172,7 +172,7 @@ Since the primary aims of this keymap are ease of use and intuitiveness, this be
 
 `L1` is the one true base layer. There is no way to permanently activate any other layer - only momentary (`&mo`), sticky (`&sl`), and [smart layer](#smart-l2-layer) behaviors are used.
 
-To use a different base layer/layout, you'll need to switch it at compile time. See: [Using layouts other than Colemak-DH](#using-layouts-other-than-colemak-dh).
+To use a different base layer/layout, you'll need to switch it at compile time. See: [Using layouts other than QWERTY](#using-layouts-other-than-qwerty).
 
 #### Upper Layer Swapping (vs. Stacking)
 
@@ -185,19 +185,19 @@ Without this behavior it might've been confusing if you pressed the `Fn` key whi
 
 ---
 
-## Using layouts other than Colemak-DH
+## Using layouts other than QWERTY
 
-In order to use layouts other than the default [Colemak-DH](https://colemakmods.github.io/mod-dh/) layout, you'll need to comment-out the `#include "L1_colemak-dh.dtsi"` statement in [./knucklehead/base.dtsi](./knucklehead/base.dtsi), and uncomment the corresponding layout file you wish to use. E.g.:
+In order to use layouts other than the default QWERTY layout, you'll need to comment-out the `#include "L1_qwerty.dtsi"` statement in [./knucklehead/base.dtsi](./knucklehead/base.dtsi), and uncomment the corresponding layout file you wish to use. E.g.:
 
 ```diff
 # ./knucklehead/base.dtsi
 
--#include "L1_colemak-dh.dtsi"
-+// #include "L1_colemak-dh.dtsi"
+-// #include "L1_colemak-dh.dtsi"
++#include "L1_colemak-dh.dtsi"
 // #include "L1_colemak.dtsi"
 // #include "L1_dvorak.dtsi"
--// #include "L1_qwerty.dtsi"
-+#include "L1_qwerty.dtsi"
+-#include "L1_qwerty.dtsi"
++// #include "L1_qwerty.dtsi"
 ```
 
 Feel free to submit [PRs](https://github.com/minusfive/zmk-config/pulls) with additional layouts.
